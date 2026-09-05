@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proxy-pool"
+version = "1.0.0"
+description = "采集公开代理 IP 并并发验证可用性"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "aiohttp>=3.9.0",
+  "aiohttp-socks>=0.8.4",
+  "beautifulsoup4>=4.12.0",
+  "lxml>=5.0.0",
+  "PyYAML>=6.0",
+  "rich>=13.7.0",
+  "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "pytest-asyncio>=0.23.0"]
+
+[project.scripts]
+proxy-pool = "proxy_pool.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["proxy_pool*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

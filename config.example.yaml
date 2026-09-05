@@ -1,0 +1,40 @@
+# 代理采集与验证配置示例
+# 复制为 config.yaml 后按需修改
+
+collect:
+  # 启用的采集源（留空 = 全部启用）
+  sources: []
+  # 单源采集超时（秒）
+  timeout: 20
+  # 采集并发数
+  concurrency: 8
+
+validate:
+  # 用于探测代理的目标 URL（需返回可识别内容）
+  test_urls:
+    - https://httpbin.org/ip
+    - http://httpbin.org/ip
+  # 单次验证超时（秒）
+  timeout: 12
+  # 验证并发数
+  concurrency: 50
+  # 需要验证的协议：http / https / socks4 / socks5
+  protocols:
+    - http
+    - https
+    - socks4
+    - socks5
+  # 判定成功的最小 HTTP 状态码范围
+  success_status: [200, 299]
+
+output:
+  directory: ./output
+  formats:
+    - json
+    - txt
+    - csv
+  # 是否只导出验证通过的代理
+  only_alive: true
+
+logging:
+  level: INFO
